@@ -48,53 +48,8 @@ curl -X POST "http://localhost:8000/extract" \
   -d '{"text": "Agreement starts March 1, 2025 for 12 months with €5,000 penalty."}'
 ```
 
-### Option 2: Command Line
-```bash
-python cli.py --text "Your contract text here..." --pretty
-```
 
-### Option 3: Python Code
-```python
-from src.extractors.legal_extractor import LegalClauseExtractor
 
-extractor = LegalClauseExtractor()
-result = extractor.extract("Your contract text...")
-print(result.start_date)
-```
-
-## 🐳 Docker (1 command)
-
-```bash
-docker-compose up -d
-# API available at http://localhost:8000
-```
-
-## 📚 Next Steps
-
-- Read full documentation: [README.md](README.md)
-- API docs: http://localhost:8000/docs (after starting server)
-- Run tests: `make test`
-- See examples: Check out `demo.py`
-
-## 💡 Common Use Cases
-
-### Extract from a file
-```bash
-python cli.py --file contract.txt --output result.json --pretty
-```
-
-### Process multiple contracts
-```python
-extractor = LegalClauseExtractor()
-results = extractor.extract_batch([text1, text2, text3])
-```
-
-### Get specific entities only
-```python
-result = extractor.extract(text)
-penalties = result.penalties  # List of all penalties
-obligations = result.obligations  # List of all obligations
-```
 
 ## 🆘 Troubleshooting
 
