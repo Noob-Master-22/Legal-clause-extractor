@@ -24,12 +24,8 @@ A robust, enterprise-ready legal clause extraction system built with spaCy NLP. 
 ### Production Features
 - ✅ **Enterprise-Grade Architecture**: Clean separation of concerns, dependency injection
 - ✅ **spaCy NLP Pipeline**: Large language model with custom entity recognition
-- ✅ **RESTful API**: FastAPI with OpenAPI documentation
-- ✅ **Comprehensive Testing**: 95%+ test coverage with pytest
-- ✅ **Docker Support**: Multi-stage builds for optimized deployment
 - ✅ **Type Safety**: Full type hints with Pydantic validation
 - ✅ **Error Handling**: Robust exception handling and logging
-- ✅ **CLI Interface**: Command-line tool for batch processing
 - ✅ **Batch Processing**: Efficient multi-document analysis
 - ✅ **Configuration Management**: Environment-based settings
 
@@ -39,18 +35,8 @@ A robust, enterprise-ready legal clause extraction system built with spaCy NLP. 
 
 - [Installation](#installation)
 - [Quick Start](#quick-start)
-- [Usage](#usage)
-  - [REST API](#rest-api)
-  - [Command Line](#command-line)
-  - [Python Library](#python-library)
-- [API Documentation](#api-documentation)
 - [Architecture](#architecture)
 - [Configuration](#configuration)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Performance](#performance)
-- [Contributing](#contributing)
-
 ---
 
 ## 🔧 Installation
@@ -81,20 +67,6 @@ python -m spacy download en_core_web_lg
 cp .env.example .env
 ```
 
-### Method 2: Docker (Production)
-
-```bash
-# Build and run
-docker-compose up -d
-
-# Check status
-docker-compose ps
-
-# View logs
-docker-compose logs -f
-```
-
----
 
 ## ⚡ Quick Start
 
@@ -157,115 +129,8 @@ curl -X POST "http://localhost:8000/extract" \
 }
 ```
 
----
 
-## 📚 Usage
 
-### REST API
-
-#### Extract Clauses
-
-```python
-import requests
-
-response = requests.post(
-    "http://localhost:8000/extract",
-    json={
-        "text": "Your legal text here...",
-        "document_id": "contract_001"
-    }
-)
-
-result = response.json()
-print(f"Start Date: {result['start_date']}")
-print(f"Duration: {result['duration_months']} months")
-```
-
-#### Batch Processing
-
-```python
-response = requests.post(
-    "http://localhost:8000/extract/batch",
-    json={
-        "texts": [
-            "Contract 1 text...",
-            "Contract 2 text...",
-            "Contract 3 text..."
-        ]
-    }
-)
-
-results = response.json()
-for i, result in enumerate(results):
-    print(f"Document {i}: {len(result['obligations'])} obligations found")
-```
-
-### Command Line
-
-```bash
-
-python cli.py --text "The agreement starts on March 1, 2025 for 12 months."
-
-# Extract from file
-python cli.py --file contract.txt --output result.json --pretty
-
-# Simplified output
-python cli.py --file contract.txt --simple
-
-# Verbose mode
-python cli.py --file contract.txt --verbose
-```
-
-### Python Library
-
-```python
-from src.extractors.legal_extractor import LegalClauseExtractor
-
-# Initialize extractor
-extractor = LegalClauseExtractor()
-
-# Extract from text
-text = """
-The agreement shall commence on 1 March 2025 and remain in force for 12 months.
-Early termination will incur a penalty of €5,000.
-The customer must provide written notice at least 30 days in advance.
-"""
-
-result = extractor.extract(text)
-
-# Access results
-print(f"Start Date: {result.start_date}")
-print(f"Duration: {result.duration_months} months")
-print(f"Termination Penalty: {result.termination_penalty}")
-print(f"Notice Period: {result.notice_period_days} days")
-
-# Detailed entities
-for obligation in result.obligations:
-    print(f"Obligation: {obligation.description}")
-    
-for penalty in result.penalties:
-    print(f"Penalty: {penalty.type} - {penalty.amount}")
-```
-
----
-
-## 📖 API Documentation
-
-### Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | Root endpoint with API info |
-| GET | `/health` | Health check |
-| POST | `/extract` | Extract clauses from single text |
-| POST | `/extract/batch` | Extract clauses from multiple texts |
-| GET | `/models/info` | Get NLP model information |
-
-### Interactive Documentation
-
-Once the server is running, visit:
-- **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
 
 ---
 
@@ -349,35 +214,6 @@ settings.ENABLE_RULE_BASED = True     # Enable/disable features
 
 ---
 
-## 🧪 Testing
-
-### Run Tests
-
-```bash
-# All tests
-pytest
-
-# With coverage
-pytest --cov=src --cov-report=html
-
-# Specific test file
-pytest tests/test_extractor.py -v
-
-# Specific test
-pytest tests/test_extractor.py::TestLegalExtractor::test_basic_extraction -v
-```
-
-### Test Coverage
-
-Current coverage: **95%+**
-
-```
-src/extractors/legal_extractor.py    98%
-src/models.py                         100%
-src/utils.py                          96%
-src/api.py                            92%
-```
-
 
 
 ## ⚡ Performance
@@ -392,24 +228,7 @@ src/api.py                            92%
 
 *Tested on: 4 CPU cores, 16GB RAM*
 
-### Optimization Tips
 
-1. **Batch Processing**: Use `/extract/batch` for multiple documents
-2. **Model Selection**: Use `en_core_web_md` for faster processing (lower accuracy)
-3. **Worker Scaling**: Increase `API_WORKERS` based on CPU cores
-4. **Caching**: Enable caching for repeated extractions
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
-
-1. Fork the repository
-2. Create a feature branch
-3. Add tests for new features
-4. Ensure all tests pass
-5. Submit a pull request
 
 
 ---
